@@ -18,7 +18,7 @@ concurrency:
 
 env:
   ATLAS_IMAGE: ghcr.io/scolastico/splurt-atlas:latest
-  ATLAS_MAPS: boxstation # Your _maps/*.json basenames, comma-separated.
+  ATLAS_MAPS: boxstation # Your station JSON basenames (_maps/map_jsons/ or _maps/), comma-separated.
 
 jobs:
   deploy:

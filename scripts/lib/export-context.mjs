@@ -2,12 +2,12 @@
 // configuration, the pinned source checkout, the staging directory, the
 // command-line selection and the incremental baseline.
 import { randomUUID } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { converterDigest, loadBaseline } from './incremental.mjs';
 import { changedFilesSince } from './upstream-changes.mjs';
-import { isStationConfig, readStationConfig } from './map-source.mjs';
+import { isStationConfig, listStationIds, readStationConfig } from './map-source.mjs';
 
 export const SOURCE_ROOT = process.env.ATLAS_SOURCE_ROOT || '.source/S.P.L.U.R.T-tg';
 const EXPORT_FLAGS = ['--incremental', '--adopt-baseline', '--full'];
@@ -27,9 +27,7 @@ export function parseExportArgs(argv = process.argv.slice(2)) {
 
 /** The station configuration files in the source checkout, by ID (the JSON basename). */
 export function availableMapIds(root) {
-  return readdirSync(path.join(root, '_maps'))
-    .filter((name) => name.endsWith('.json'))
-    .map((name) => name.slice(0, -5));
+  return listStationIds(root);
 }
 
 /**

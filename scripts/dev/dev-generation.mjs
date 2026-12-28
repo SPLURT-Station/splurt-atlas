@@ -10,7 +10,7 @@ import { promisify } from 'node:util';
 import { randomUUID, createHash } from 'node:crypto';
 import path from 'node:path';
 import { availableMapIds } from '../lib/export-context.mjs';
-import { isStationConfig, readStationConfig } from '../lib/map-source.mjs';
+import { isStationConfig, readStationConfig, stationConfigPath } from '../lib/map-source.mjs';
 
 const exec = promisify(execFile);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
@@ -114,7 +114,12 @@ export async function upstreamStations(root) {
     try {
       station = readStationConfig(source, id);
     } catch {
-      omitted.push({ id, name: id, reason: 'invalid', hint: `_maps/${id}.json could not be read.` });
+      omitted.push({
+        id,
+        name: id,
+        reason: 'invalid',
+        hint: `${stationConfigPath(source, id)} could not be read.`,
+      });
       continue;
     }
     const name = station.map_name || id;
@@ -123,7 +128,7 @@ export async function upstreamStations(root) {
         id,
         name,
         reason: 'not-station',
-        hint: `_maps/${id}.json names no map_path and map_file, so there is nothing to render.`,
+        hint: `${stationConfigPath(source, id)} names no map_path and map_file, so there is nothing to render.`,
       });
     else if (excluded.has(id))
       omitted.push({
