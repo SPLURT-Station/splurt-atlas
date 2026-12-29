@@ -1,10 +1,39 @@
 // Reading a station's configuration and its map files from the source checkout.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parseDmm } from './dmm.mjs';
 
-/** The upstream _maps/<id>.json configuration. */
+/**
+ * The folders that can hold station configurations, in order of preference.
+ * tgstation moved them from _maps/ to _maps/map_jsons/; a checkout has one or
+ * the other, and both layouts stay supported because older revisions are still
+ * converted (pinned sources, the base side of a map diff).
+ */
+export const STATION_CONFIG_DIRS = ['_maps/map_jsons', '_maps'];
+
+/** The IDs (JSON basenames) of every station configuration in the source checkout. */
+export function listStationIds(root) {
+  if (!existsSync(`${root}/_maps`)) throw new Error('Source is missing _maps/');
+  const ids = new Set();
+  for (const dir of STATION_CONFIG_DIRS) {
+    if (!existsSync(`${root}/${dir}`)) continue;
+    for (const entry of readdirSync(`${root}/${dir}`, { withFileTypes: true }))
+      if (entry.isFile() && entry.name.endsWith('.json')) ids.add(entry.name.slice(0, -5));
+  }
+  return [...ids].sort();
+}
+
+/**
+ * The repository path of a station's configuration. A station that exists in
+ * neither folder gets its path in the preferred one, so errors name that.
+ */
+export function stationConfigPath(root, id) {
+  const paths = STATION_CONFIG_DIRS.map((dir) => `${dir}/${id}.json`);
+  return paths.find((file) => existsSync(`${root}/${file}`)) || paths[0];
+}
+
+/** The upstream station configuration, from whichever folder holds it. */
 export function readStationConfig(root, id) {
-  return JSON.parse(readFileSync(`${root}/_maps/${id}.json`));
+  return JSON.parse(readFileSync(`${root}/${stationConfigPath(root, id)}`));
 }
 
 /** Whether a configuration describes a station map (and not, say, an away mission). */

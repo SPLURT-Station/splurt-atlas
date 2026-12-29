@@ -80,9 +80,11 @@ test('incremental exporter reuses unchanged maps and invalidates map, sprite, in
     put('.source/S.P.L.U.R.T-tg/code/main.dm', code);
     put('.source/S.P.L.U.R.T-tg/LICENSE', 'Fixture license');
     put('.source/S.P.L.U.R.T-tg/README.md', 'Fixture');
+    // One station in each folder tgstation has kept station configurations in.
+    const configFile = { one: '_maps/one.json', two: '_maps/map_jsons/two.json' };
     for (const id of ['one', 'two']) {
       put(
-        `.source/S.P.L.U.R.T-tg/_maps/${id}.json`,
+        `.source/S.P.L.U.R.T-tg/${configFile[id]}`,
         JSON.stringify({ map_name: id, map_path: id, map_file: 'station.dmm' }),
       );
       put(
@@ -97,6 +99,11 @@ test('incremental exporter reuses unchanged maps and invalidates map, sprite, in
     git(['init', '-b', 'main']);
     commit();
     assert.deepEqual(run('--full').rebuilt, ['one', 'two']);
+    for (const map of JSON.parse(readFileSync(path.join(workspace, 'public/data/manifest.json'))).maps)
+      assert.ok(
+        map.inputs.includes(configFile[map.id]),
+        `${map.id} tracks its configuration ${configFile[map.id]} as an incremental input`,
+      );
     const parallelPixels = pixels('one');
     execFileSync(process.execPath, ['scripts/export.mjs', '--full'], {
       cwd: workspace,

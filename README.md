@@ -21,7 +21,7 @@ Development serves the exported files on demand and excludes generated maps, old
 
 The dev tools open from the small **Dev** pill at the bottom center of the viewer (its dot is green when the data is current, amber with a **!** badge when a regeneration is recommended, blue while one runs). Regenerations run in the background while the viewer keeps serving the published snapshot; when the new snapshot is published the panel asks for a reload. The tabs show the detected changes (which generator file, upstream commit or selection changed), let you pick the stations to convert, follow the progress and log of the running job, list upstream map configurations the atlas does not convert together with the configuration change that would include them, list and delete old data snapshots, and show live viewer statistics such as texture memory and frame times. Once a day the panel also compares the `.source` checkout with the default branch of the configured repository and offers to pull the latest commit (checkouts that point at another repository are left alone). The panel talks to the server through `/__atlas_dev/*` routes; `/__atlas_dev/status` is the single poll it uses.
 
-By default the development server converts only Box Station, NorthStar and Ice Box so regeneration stays quick. Set `ATLAS_DEV_MAPS` to a comma-separated list of map IDs (the `_maps` JSON basenames) for a different subset, or to `all` for every station as CI exports it. A selection saved in the dev tools (`.cache/dev-settings.json`) takes precedence over the variable. Changing the selection counts as a change to report; the station picker only lists the converted maps.
+By default the development server converts only Box Station, NorthStar and Ice Box so regeneration stays quick. Set `ATLAS_DEV_MAPS` to a comma-separated list of map IDs (the station JSON basenames from `_maps/map_jsons/` or `_maps/`) for a different subset, or to `all` for every station as CI exports it. A selection saved in the dev tools (`.cache/dev-settings.json`) takes precedence over the variable. Changing the selection counts as a change to report; the station picker only lists the converted maps.
 
 Conversion prepares station metadata in one coordinator and feeds independent render chunks to a persistent pool of Node workers. Free workers immediately take the next chunk, so all workers can help finish a single remaining station or deck. Sprite gutters are retained, and output assembly follows a fixed order regardless of completion order. Map preparation, generated-terrain preparation and final zoom-pyramid assembly are currently coordinated serially. The default is up to four render workers, capped by CPU availability and a 2 GiB RAM estimate per worker, with memory reserved for the coordinator; container memory limits are respected. Set `ATLAS_WORKERS` to a positive integer to override the default (up to eight), or `1` for serial conversion. Each worker limits native image processing to one thread. Completed maps are checkpointed during conversion; restarting an interrupted development generation with the same input hashes can reuse them. Chunk progress is reported as workers finish. This also applies to the regular exporter and CI.
 
@@ -68,7 +68,7 @@ node scripts/cli.mjs --help
 
 Optional flags: `--maps id,id` (all station configurations by default), `--baseline /baseline` (a previous **data** directory mounted read-only), `--full`, `--config /config/atlas.json`, `--dme custom.dme`, `--revision SHA` and `--repository URL`. The DM project is auto-detected: `tgstation.dme` takes precedence, otherwise the sole root-level `.dme` is used. A missing baseline commit falls back to fingerprint comparison without fetching into the source mount. Uncommitted edits disable the fast Git-only reuse check and are recorded as `dirty` in the manifest.
 
-Compatibility follows the atlas parser: BYOND DMM/TGM maps, DMI sprites, a DM project with source includes, and tgstation-family `_maps/<id>.json` configurations with `map_path`, `map_file` and `map_name`. Other repository layouts need a source adapter. Runtime reconstruction still has the accuracy limits below; the container does not run BYOND. Source directories need README.md and LICENSE. Git metadata is optional: for source archives or worktrees whose Git directory is outside the mount, pass `--revision SHA --repository URL` to label the export. These labels are marked unverified, and Git-only reuse is disabled; without a label the revision is `unversioned`.
+Compatibility follows the atlas parser: BYOND DMM/TGM maps, DMI sprites, a DM project with source includes, and tgstation-family station configurations (`_maps/map_jsons/<id>.json`, or `_maps/<id>.json` in older checkouts) with `map_path`, `map_file` and `map_name`. Other repository layouts need a source adapter. Runtime reconstruction still has the accuracy limits below; the container does not run BYOND. Source directories need README.md and LICENSE. Git metadata is optional: for source archives or worktrees whose Git directory is outside the mount, pass `--revision SHA --repository URL` to label the export. These labels are marked unverified, and Git-only reuse is disabled; without a label the revision is `unversioned`.
 
 For a pull-request preview, check out the station PR in `station/`, build/use the atlas image, run the command with `--viewer`, then publish `output/` using your existing CI preview host. To accelerate a later run, mount a previous export and pass `--baseline /baseline`; with a viewer bundle the baseline directory is its `data/` subfolder.
 
@@ -105,7 +105,7 @@ concurrency:
 
 env:
   ATLAS_IMAGE: ghcr.io/scolastico/splurt-atlas:latest
-  ATLAS_MAPS: boxstation # Your _maps/*.json basenames, comma-separated.
+  ATLAS_MAPS: boxstation # Your station JSON basenames (_maps/map_jsons/ or _maps/), comma-separated.
 
 jobs:
   deploy:
@@ -373,7 +373,7 @@ For example, bit 3 has value `8`; combining enabled options adds their values. A
 
 ## Export another station or revision
 
-Edit `atlas.config.json`. `ref` is an exact upstream Git commit, `maps` contains station JSON basenames from upstream `_maps/`, `chunkTiles` is the baked image grid size, and `tilePixels` is 32 for this game. Keep `tilePixels` at 32; the viewer's coordinate and aperture renderer uses BYOND's native 32-pixel tiles.
+Edit `atlas.config.json`. `ref` is an exact upstream Git commit, `maps` contains station JSON basenames from upstream `_maps/map_jsons/` (or `_maps/` in older checkouts), `chunkTiles` is the baked image grid size, and `tilePixels` is 32 for this game. Keep `tilePixels` at 32; the viewer's coordinate and aperture renderer uses BYOND's native 32-pixel tiles.
 
 ```powershell
 pnpm source

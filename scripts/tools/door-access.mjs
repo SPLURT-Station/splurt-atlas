@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadTypes } from '../lib/dm.mjs';
 import { createDoorResolver } from '../lib/door-access.mjs';
+import { readStationConfig } from '../lib/map-source.mjs';
 const manifest = JSON.parse(readFileSync('public/data/manifest.json')),
   root = `public/data/${manifest.dataPath || ''}`,
   source = '.source/S.P.L.U.R.T-tg',
@@ -8,7 +9,7 @@ const manifest = JSON.parse(readFileSync('public/data/manifest.json')),
 for (const map of manifest.maps) {
   const path = `${root}/${map.id}/map.json`,
     meta = JSON.parse(readFileSync(path)),
-    config = JSON.parse(readFileSync(`${source}/_maps/${map.id}.json`)),
+    config = readStationConfig(source, map.id),
     resolve = createDoorResolver(db, config.job_changes || {});
   meta.jobRoles = resolve.roles;
   for (const def of meta.definitions)

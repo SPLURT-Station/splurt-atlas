@@ -310,7 +310,7 @@ ${
       ([role, source]) =>
         `<h4>${escapeHtml(role)}</h4><code>${escapeHtml(source.type)}</code><ul>${source.declarations.map(declaration).join('')}</ul>${
           Object.keys(source.mapChanges || {}).length
-            ? `<pre>${escapeHtml(JSON.stringify(source.mapChanges, null, 2))}</pre>${sourceLink(`_maps/${map.id}.json`)}`
+            ? `<pre>${escapeHtml(JSON.stringify(source.mapChanges, null, 2))}</pre>${sourceLink(map.configFile || `_maps/${map.id}.json`)}`
             : ''
         }`,
     )

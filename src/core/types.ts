@@ -218,6 +218,8 @@ export interface MapMeta {
   telecomms?: TelecommsMachine[];
   /** Repository paths of the map files this station was exported from. */
   files: string[];
+  /** Repository path of the station's configuration; absent in older exports. */
+  configFile?: string;
 }
 
 /** [x, y, channel mask] of one strip in a zoom level. */

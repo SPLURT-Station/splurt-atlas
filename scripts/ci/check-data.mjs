@@ -1,6 +1,7 @@
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { SCHEMA, LODS, decodeMap, decodeLevel, stripName, maskChannels } from '../lib/map-format.mjs';
+import { listStationIds } from '../lib/map-source.mjs';
 const fail = (message) => {
   console.error(message);
   process.exit(1);
@@ -18,9 +19,7 @@ if (manifest.schema !== SCHEMA)
 if (manifest.maps.some((map) => (config.excludeMaps || []).includes(map.id)))
   fail('Export contains an excluded development map. Re-export or re-index the selected catalog.');
 if (config.maps === 'all' && existsSync('.source/S.P.L.U.R.T-tg/_maps')) {
-  const expected = readdirSync('.source/S.P.L.U.R.T-tg/_maps')
-    .filter((name) => name.endsWith('.json'))
-    .map((name) => name.slice(0, -5))
+  const expected = listStationIds('.source/S.P.L.U.R.T-tg')
     .filter((id) => !(config.excludeMaps || []).includes(id))
     .sort();
   if (JSON.stringify(expected) !== JSON.stringify(manifest.maps.map((map) => map.id).sort()))

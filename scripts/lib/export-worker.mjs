@@ -19,7 +19,13 @@ import { buildInfrastructure } from './infrastructure.mjs';
 import { renderLevel } from './level-renderer.mjs';
 import { SCHEMA, encodeMap, encodeSearch } from './map-format.mjs';
 import { buildDefinitions, trackUsage } from './map-metadata.mjs';
-import { isStationConfig, loadStationMap, readStationConfig, stationMapFiles } from './map-source.mjs';
+import {
+  isStationConfig,
+  loadStationMap,
+  readStationConfig,
+  stationConfigPath,
+  stationMapFiles,
+} from './map-source.mjs';
 import { createObjectVisual } from './object-visual.mjs';
 import { createNaturalTerrain } from './runtime-terrain.mjs';
 import { buildRooms, buildSearchItems } from './spawn-records.mjs';
@@ -156,6 +162,7 @@ export async function runExportWorker({ renderPool, workers = 1, signal } = {}) 
       infrastructure,
       definitions,
       files,
+      configFile: stationConfigPath(root, id),
       traits: station.traits || [],
       unresolvedSpawners: unresolved,
     };
@@ -165,7 +172,7 @@ export async function runExportWorker({ renderPool, workers = 1, signal } = {}) 
     for (const cell of cells) for (const atom of cell.appearance) if (atom.vars.icon) recordAtomIcon(atom);
     const { types, icons } = usage.inputs(root, iconHashes);
     const fingerprint = mapFingerprint({ converter, config, metadata, items, cells, types, icons });
-    const inputs = [`_maps/${id}.json`, ...files, ...icons.map(([icon]) => icon)];
+    const inputs = [metadata.configFile, ...files, ...icons.map(([icon]) => icon)];
     const unchanged =
       previous &&
       (previous.fingerprint === fingerprint ||
