@@ -1,0 +1,131 @@
+{
+  "commit": "2eb72bac3162a8ef1d80a4912dbc1dced853d76f",
+  "baseline": "2bad4f1e8083072f7671e9c4de34a1911de13bed",
+  "changedFiles": [
+    "modular_zzplurt/code/game/objects/items/plushes.dm",
+    "modular_zzplurt/code/game/objects/items/toys.dm",
+    "modular_zzplurt/code/modules/client/loadout/donator/ckey_locked.dm",
+    "modular_zzplurt/code/modules/client/loadout/mask.dm",
+    "modular_zzplurt/code/modules/client/loadout/toys.dm",
+    "modular_zzplurt/code/modules/client/loadout/under.dm",
+    "modular_zzplurt/code/modules/clothing/masks/gasmask.dm",
+    "modular_zzplurt/code/modules/clothing/under/misc.dm",
+    "modular_zzplurt/code/modules/vending/games.dm",
+    "modular_zzplurt/icons/mob/clothing/mask.dmi",
+    "modular_zzplurt/icons/mob/clothing/under/costume.dmi",
+    "modular_zzplurt/icons/mob/inhands/fluff_lefthand.dmi",
+    "modular_zzplurt/icons/mob/inhands/fluff_righthand.dmi",
+    "modular_zzplurt/icons/mob/inhands/misc/plushes_lefthand.dmi",
+    "modular_zzplurt/icons/mob/inhands/misc/plushes_righthand.dmi",
+    "modular_zzplurt/icons/obj/clothing/masks.dmi",
+    "modular_zzplurt/icons/obj/clothing/under/costume.dmi",
+    "modular_zzplurt/icons/obj/plushes.dmi",
+    "modular_zzplurt/icons/obj/toys/toy.dmi"
+  ],
+  "rebuilt": [
+    "biodome",
+    "blueshift",
+    "boxstation",
+    "cardinalstation",
+    "deltastation",
+    "icebox",
+    "kilostation",
+    "metastation",
+    "moonstation",
+    "nebulastation",
+    "northstar",
+    "ouroboros",
+    "tramstation",
+    "voidraptor"
+  ],
+  "reused": [],
+  "forced": false,
+  "workers": 4,
+  "sprites": {
+    "requested": 35808,
+    "missingIcon": 0,
+    "missingState": 27,
+    "samples": [
+      {
+        "icon": "icons/obj/service/library.dmi",
+        "state": "biochure"
+      },
+      {
+        "icon": "icons/obj/machines/turret_control.dmi",
+        "state": "control_stun"
+      },
+      {
+        "icon": "icons/obj/service/library.dmi",
+        "state": "biochure"
+      },
+      {
+        "icon": "icons/obj/service/library.dmi",
+        "state": "biochure"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor7-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor3-old"
+      },
+      {
+        "icon": "modular_skyrat/master_files/icons/obj/clothing/suits.dmi",
+        "state": "/obj/item/clothing/suit/croptop"
+      },
+      {
+        "icon": "icons/obj/clothing/suits/jacket.dmi",
+        "state": "detective"
+      },
+      {
+        "icon": "modular_skyrat/master_files/icons/obj/clothing/suits.dmi",
+        "state": "/obj/item/clothing/suit/croptop"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor5-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor4-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor2-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor4-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor2-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor3-old"
+      },
+      {
+        "icon": "icons/effects/blood.dmi",
+        "state": "floor6-old"
+      },
+      {
+        "icon": "icons/mob/simple/simple_human.dmi",
+        "state": "cat_butcher"
+      },
+      {
+        "icon": "modular_zubbers/icons/obj/service/advertisements.dmi",
+        "state": "null"
+      },
+      {
+        "icon": "modular_zubbers/icons/obj/service/advertisements.dmi",
+        "state": "null"
+      },
+      {
+        "icon": "icons/map_icons/items/pda.dmi",
+        "state": "/obj/item/modular_computer/pda/expeditionary_corps"
+      }
+    ]
+  }
+}
